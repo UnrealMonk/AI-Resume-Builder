@@ -15,7 +15,8 @@ export default function PDFExportButton({ parsedResume, tailoredResume }: PDFExp
   const handleExport = async () => {
     try {
       setIsExporting(true);
-      const response = await fetch("http://localhost:8000/api/v1/export-pdf", {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+      const response = await fetch(`${apiUrl}/api/v1/export-pdf`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ 

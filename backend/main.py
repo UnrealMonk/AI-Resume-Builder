@@ -16,10 +16,15 @@ Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="Resume Shapeshifter API", version="1.0.0")
 
+import os
+
+frontend_url = os.getenv("FRONTEND_URL", "http://localhost:3000")
+origins = [url.strip() for url in frontend_url.split(",")]
+
 # Setup CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],  # Frontend origin
+    allow_origins=origins,  # Frontend origin(s)
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
