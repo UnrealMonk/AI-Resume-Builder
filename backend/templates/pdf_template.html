@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ tailored.contact.get('name', 'Resume') }} - Resume</title>
+    <style>
+        @page {
+            margin: 0;
+            size: A4;
+        }
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 40px 50px;
+            color: #000;
+            font-size: 11pt;
+            line-height: 1.4;
+            background: #fff;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            margin: 0 0 5px 0;
+            font-size: 24pt;
+            font-weight: normal;
+            letter-spacing: 1px;
+        }
+        .contact-info {
+            font-size: 10pt;
+            color: #333;
+        }
+        .contact-info span {
+            margin: 0 5px;
+        }
+        
+        /* Sections */
+        .section {
+            margin-bottom: 15px;
+        }
+        .section-title {
+            font-size: 12pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-bottom: 1px solid #000;
+            padding-bottom: 2px;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+        
+        /* General Entry */
+        .entry {
+            margin-bottom: 12px;
+        }
+        .entry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 2px;
+        }
+        .entry-title {
+            font-weight: bold;
+            font-size: 11pt;
+        }
+        .entry-date {
+            font-size: 10pt;
+        }
+        .entry-subtitle {
+            font-style: italic;
+            margin-bottom: 4px;
+        }
+        
+        /* Bullets */
+        ul {
+            margin: 0;
+            padding-left: 18px;
+        }
+        li {
+            margin-bottom: 3px;
+            text-align: justify;
+        }
+
+        /* Skills */
+        .skills-content {
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>{{ tailored.contact.get('name', 'Name Not Provided') }}</h1>
+        <div class="contact-info">
+            {% set contact_items = [] %}
+            {% if tailored.contact.get('email') %}{% set _ = contact_items.append(tailored.contact.get('email')) %}{% endif %}
+            {% if tailored.contact.get('phone') %}{% set _ = contact_items.append(tailored.contact.get('phone')) %}{% endif %}
+            {% if tailored.contact.get('location') %}{% set _ = contact_items.append(tailored.contact.get('location')) %}{% endif %}
+            
+            {% for item in contact_items %}
+                {{ item }}{% if not loop.last %} | {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+
+    {% if tailored.summary %}
+    <div class="section">
+        <div class="section-title">Professional Summary</div>
+        <div>{{ tailored.summary }}</div>
+    </div>
+    {% endif %}
+
+    {% if tailored.experience and tailored.experience|length > 0 %}
+    <div class="section">
+        <div class="section-title">Experience</div>
+        {% for exp in tailored.experience %}
+        <div class="entry">
+            <div class="entry-header">
+                <span class="entry-title">{{ exp.title }}</span>
+                <span class="entry-date">{{ exp.startDate }} {% if exp.startDate and exp.endDate %}-{% endif %} {{ exp.endDate }}</span>
+            </div>
+            <div class="entry-subtitle">{{ exp.company }}</div>
+            {% if exp.bullets and exp.bullets|length > 0 %}
+            <ul>
+                {% for bullet in exp.bullets %}
+                <li>{{ bullet }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if tailored.projects and tailored.projects|length > 0 %}
+    <div class="section">
+        <div class="section-title">Projects</div>
+        {% for proj in tailored.projects %}
+        <div class="entry">
+            <div class="entry-header">
+                <span class="entry-title">{{ proj.name }}</span>
+            </div>
+            <div class="entry-subtitle">{{ proj.description }}</div>
+            {% if proj.bullets and proj.bullets|length > 0 %}
+            <ul>
+                {% for bullet in proj.bullets %}
+                <li>{{ bullet }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if tailored.education and tailored.education|length > 0 %}
+    <div class="section">
+        <div class="section-title">Education</div>
+        {% for edu in tailored.education %}
+        <div class="entry">
+            <div class="entry-header">
+                <span class="entry-title">{{ edu.institution }}</span>
+                <span class="entry-date">{{ edu.endDate }}</span>
+            </div>
+            <div>{{ edu.degree }}</div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if tailored.certifications and tailored.certifications|length > 0 %}
+    <div class="section">
+        <div class="section-title">Certifications</div>
+        {% for cert in tailored.certifications %}
+        <div class="entry">
+            <div class="entry-header">
+                <span class="entry-title">{{ cert.name }}</span>
+                <span class="entry-date">{{ cert.date }}</span>
+            </div>
+            <div class="entry-subtitle">{{ cert.issuer }}</div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if tailored.skills and tailored.skills|length > 0 %}
+    <div class="section">
+        <div class="section-title">Skills</div>
+        <div class="skills-content">
+            {{ tailored.skills | join(', ') }}
+        </div>
+    </div>
+    {% endif %}
+
+</body>
+</html>

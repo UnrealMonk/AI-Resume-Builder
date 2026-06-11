@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: resume-shapeshifter-backend
+    env: docker
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: PORT
+        value: 8000
