@@ -28,8 +28,8 @@ export default function TailorInputPage() {
         formData.append("resume_text", resumeText);
       }
 
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
-      const response = await fetch(`${apiUrl}/api/v1/analyze`, {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "";
+      const response = await fetch(`${apiUrl}/_/backend/api/v1/analyze`, {
         method: "POST",
         body: formData,
       });

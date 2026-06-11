@@ -28,8 +28,8 @@ export default function AnalysisPage({ params }: { params: { runId: string } }) 
     if (!data || !runId) return;
     setIsTailoring(true);
     try {
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
-      const response = await fetch(`${apiUrl}/api/v1/tailor`, {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "";
+      const response = await fetch(`${apiUrl}/_/backend/api/v1/tailor`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
